@@ -1,0 +1,109 @@
+.body{
+  background-color: rgb(229, 231, 235);
+}
+.header-top {
+  background-color: #00aaff;
+  color: white;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.header-top div {
+  display: flex;
+  align-items: center;
+}
+
+.header-top button {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  background-color:white;
+}
+
+.hoxia {
+  font-weight: bold;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 28px;
+  margin-left: 20px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 15px;
+  flex-grow: 1;
+  margin-left: 200px;
+}
+
+.nav-links button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-container {
+  padding: 40px;
+  text-align: center;
+}
+
+.home-section h1 {
+  font-size: 51px;
+  margin-left: 20px;
+  font-weight: bold;
+  text-align: left;
+  margin-top: 100px;
+}
+
+.home-section h1 span {
+  color: #00aaff;
+  font: 51px;
+  margin-right: 10px;
+}
+
+.home-section p {
+  font-size: 20px;
+  margin-left: 20px;
+  text-align: left;
+  color: gray;
+}
+
+
+.butoff {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* space between button and offer */
+  margin-top: 20px;
+}
+.get-started {
+  padding: 15px 30px;
+  background-color: #ff8c00;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.offers {
+  margin: 0px;
+  font-size: 20px;
+  font-weight: bold;
+}
