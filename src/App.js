@@ -31,6 +31,8 @@ const App = () => {
    const [activeMenu, setActiveMenu] = useState(null);
    const [hoveredMenu, setHoveredMenu] = useState(null); 
    const [isHoveringPages, setIsHoveringPages] = useState(false); 
+   const [isAboutUsActive, setAboutUsActive] = useState(false);
+   const [isContactActive, setContactActive] = useState(false);
    
    const pointsHome = [
     { name: 'Hero One', id: 'Hero One' },
@@ -75,6 +77,10 @@ const handleReset = () => {
     setDropdownOpen(true);
     setHoveringDropdown('home');
   };
+  const handleAboutUsClick = () => {
+    setActiveSection('aboutUs');
+    setAboutUsActive(true);
+  };
 
   // Handle click on "Hosting" button
   const handleHostingClick = () => {
@@ -98,6 +104,11 @@ const handleReset = () => {
     }
   };
 
+  const handleContactClick = () => {
+    setActiveSection('contact');
+    setContactActive(true);
+  };
+
   // Reset all on click outside
   const handleClickOutside = () => {
     setHomeActive(false);
@@ -109,6 +120,10 @@ const handleReset = () => {
 
 const toggleDropdown = () => {
     setIsOpen(!isOpen);}
+
+    const handleMouseLeave = () => {
+    setIsOpen(false);
+  };
 
   const renderSection = () => {
     switch (activeSection) {
@@ -186,8 +201,7 @@ const toggleDropdown = () => {
           style={{
             fontSize: '18px',
             padding: '10px 10px',
-            backgroundColor: isHomeActive || (hoveringDropdown === 'home' && isDropdownOpen) ? '#00aaff' : 'white',
-            color: (isHomeActive || (hoveringDropdown === 'home' && isDropdownOpen)) ? 'white' : 'black',
+            color: (isHomeActive || (hoveringDropdown === 'home' && isDropdownOpen)) ? '#00aaff' : 'black',
             borderRadius: '4px',
             cursor: 'pointer',
             transition: 'background-color 0.3s',
@@ -246,8 +260,46 @@ const toggleDropdown = () => {
     
 
 {/*About us*/}
-          <button onClick={() => setActiveSection('about')}>About Us</button>
-{/*hosting*/}
+         <div
+        style={{ position: 'relative', display: 'inline-block' }}
+        onClick={handleClickOutside}
+      >
+        <button
+          onMouseEnter={() => {
+            if (!isAboutUsActive) {
+              setDropdownOpen(true);
+              setHoveringDropdown('aboutUs');
+            }
+          }}
+          onMouseLeave={() => {
+            if (hoveringDropdown !== 'aboutUs') {
+              setDropdownOpen(false);
+            }
+          }}
+          onClick={(e) => {
+            setActiveSection('aboutUs');
+            e.stopPropagation();
+            handleAboutUsClick();
+          }}
+          style={{
+            fontSize: '18px',
+            padding: '10px 10px',
+            color:
+              isAboutUsActive ||
+              (hoveringDropdown === 'aboutUs' && isDropdownOpen)
+                ? '#00aaff'
+                : 'black',
+            borderRadius: '4px',
+            cursor: 'pointer',
+            transition: 'background-color 0.3s',
+          }}
+        >
+          About Us
+        </button>
+        
+      </div>
+
+
 {/* Hosting Button */}
       <div
         style={{ position: 'relative', display: 'inline-block' }}
@@ -273,8 +325,7 @@ const toggleDropdown = () => {
           style={{
             fontSize: '18px',
             padding: '10px 10px',
-            backgroundColor: isHostingActive || (hoveringDropdown === 'hosting' && isDropdownOpen) ? '#00aaff' : 'white',
-            color: (isHostingActive || (hoveringDropdown === 'hosting' && isDropdownOpen)) ? 'white' : 'black',
+            color: (isHostingActive || (hoveringDropdown === 'hosting' && isDropdownOpen)) ? '#00aaff' : 'black',
             borderRadius: '4px',
             cursor: 'pointer',
             transition: 'background-color 0.3s',
@@ -356,8 +407,7 @@ const toggleDropdown = () => {
           style={{
             fontSize: '18px',
             padding: '10px 10px',
-            backgroundColor: (activeSection === 'domain' || hoveringDropdown === 'domain') ? '#00aaff' : 'white',
-            color: (activeSection === 'domain' || hoveringDropdown === 'domain') ? 'white' : 'black',
+            color: (activeSection === 'domain' || hoveringDropdown === 'domain') ? '#00aaff' : 'black',
             borderRadius: '4px',
             cursor: 'pointer',
             transition: 'background-color 0.3s',
@@ -432,9 +482,7 @@ const toggleDropdown = () => {
             fontSize: '18px',
             padding:'10px 10px',
             cursor: 'pointer',
-            
-            backgroundColor: isHoveringPages ? '#00aaff' : 'white',
-            color: isHoveringPages ? 'white' : 'black', // change color on hover
+            color: isHoveringPages ? '#00aaff' : 'black', // change color on hover
             borderRadius:'4px',
             transition:'background-color 0.3s'
           }}
@@ -484,11 +532,49 @@ const toggleDropdown = () => {
            
        
          {/*contact*/}
-          <button onClick={() => setActiveSection('contact')}>Contact</button>
+         <div
+        style={{ position: 'relative', display: 'inline-block' }}
+        onClick={handleClickOutside}
+      >
+        <button
+          onMouseEnter={() => {
+            if (!isContactActive) {
+              setDropdownOpen(true);
+              setHoveringDropdown('contact');
+            }
+          }}
+          onMouseLeave={() => {
+            if (hoveringDropdown !== 'contact') {
+              setDropdownOpen(false);
+            }
+          }}
+          onClick={(e) => {
+            setActiveSection('contact');
+            e.stopPropagation();
+            handleContactClick();
+          }}
+          style={{
+            fontSize: '18px',
+            padding: '10px 10px',
+            color:
+              isContactActive ||
+              (hoveringDropdown === 'contact' && isDropdownOpen)
+                ? '#00aaff'
+                : 'black',
+            borderRadius: '4px',
+            cursor: 'pointer',
+            transition: 'background-color 0.1s',
+          }}
+        >
+          Contact
+        </button>
+        </div>
+           
         </div>
 
         <div className="icons">
-       <button  onClick={() => setShowSearch(!showSearch)} style={{
+       <button  onClick={() => setShowSearch(!showSearch)} 
+       style={{
        background: '#00aaff',
           borderRadius: '50%',
           border: 'none',
@@ -501,7 +587,8 @@ const toggleDropdown = () => {
           padding: 0,
         
       }}>
-          <img src={search_icon} alt='Search'  style={{ width: '19px', height: 'auto' }}/></button>
+          <img src={search_icon} alt='Search'  style={{ width: '19px', height: 'auto' }}/>
+          </button>
          {/* Search Input */}
           {showSearch && (
             <input
@@ -521,10 +608,13 @@ const toggleDropdown = () => {
               
               }}
             />
+         
           )}
           
         {/*us icon*/}
-         <div style={{ position: 'relative', display: 'inline-block' }}>
+         <div style={{ position: 'relative', display: 'inline-block' }}
+         onMouseLeave={handleMouseLeave}
+         >
           <button
         onClick={toggleDropdown}
         style={{
@@ -599,9 +689,6 @@ const toggleDropdown = () => {
     </div>
     
     
-    
-          
-          {/*shop icon*/}
          {/* Shop Icon */}
       <button
         onClick={() => setShowCart(!showCart)}
@@ -630,7 +717,9 @@ const toggleDropdown = () => {
       padding: '10px',
       width: '200px',
       boxShadow: '0 2px 6px rgba(0,0,0,0.1)'
-    }}>
+    }}
+    onMouseLeave={() => setShowCart(false)}
+    >
       <p><b>hoxia.com &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
         &nbsp;&nbsp;&nbsp;&nbsp; $12</b> $12 </p>
       <hr />
