@@ -241,8 +241,7 @@ const toggleDropdown = () => {
                   backgroundColor: 'white',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = '#00aaff';
-                  e.currentTarget.style.color = 'white';
+                  e.currentTarget.style.color = '#00aaff';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.backgroundColor = 'white';
@@ -365,8 +364,7 @@ const toggleDropdown = () => {
                   backgroundColor: 'white',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = '#00aaff';
-                  e.currentTarget.style.color = 'white';
+                  e.currentTarget.style.color = '#00aaff';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.backgroundColor = 'white';
@@ -449,8 +447,7 @@ const toggleDropdown = () => {
                   backgroundColor:'white'
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = '#00aaff';
-                  e.currentTarget.style.color = 'white';
+                  e.currentTarget.style.color = '#00aaff';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.backgroundColor = 'white';
@@ -513,8 +510,7 @@ const toggleDropdown = () => {
                   backgroundColor:'white'
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = '#00aaff';
-                  e.currentTarget.style.color = 'white';
+                  e.currentTarget.style.color = '#00aaff';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.backgroundColor = 'white';
