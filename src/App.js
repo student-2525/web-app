@@ -22,19 +22,18 @@ const App = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [showCart, setShowCart] = useState(false);
   const profitPercent = 84; // Profit percentage
-   
   const [isHomeActive, setHomeActive] = useState(false); // "Home" active state
-   const [isHostingActive, setHostingActive] = useState(false);
-   const [isDropdownOpen, setDropdownOpen] = useState(false);
-   const [hoveringDropdown, setHoveringDropdown] = useState(null);
-   const [isOpen, setIsOpen] = useState(false);
-   const [activeMenu, setActiveMenu] = useState(null);
-   const [hoveredMenu, setHoveredMenu] = useState(null); 
-   const [isHoveringPages, setIsHoveringPages] = useState(false); 
-   const [isAboutUsActive, setAboutUsActive] = useState(false);
-   const [isContactActive, setContactActive] = useState(false);
+  const [isHostingActive, setHostingActive] = useState(false);
+  const [isDropdownOpen, setDropdownOpen] = useState(false);
+  const [hoveringDropdown, setHoveringDropdown] = useState(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const [activeMenu, setActiveMenu] = useState(null);
+  const [hoveredMenu, setHoveredMenu] = useState(null); 
+  const [isHoveringPages, setIsHoveringPages] = useState(false); 
+  const [isAboutUsActive, setAboutUsActive] = useState(false);
+  const [isContactActive, setContactActive] = useState(false);
    
-   const pointsHome = [
+  const pointsHome = [
     { name: 'Hero One', id: 'Hero One' },
     { name: 'Hero Two', id: 'Hero Two' },
     { name: 'Hero Three', id: 'Hero Three' },
@@ -42,11 +41,11 @@ const App = () => {
   ];
 
   const pointsHosting = [
-  { name: 'Shared Hosting', id: 'SharedHosting' },
-  { name: 'VPS Hosting', id: 'VPSHosting' },
-  { name: 'Dedicated Server', id: 'DedicatedServer' },
-  { name: 'Cloud Hosting', id: 'CloudHosting' },
-];
+   { name: 'Shared Hosting', id: 'SharedHosting' },
+   { name: 'VPS Hosting', id: 'VPSHosting' },
+   { name: 'Dedicated Server', id: 'DedicatedServer' },
+   { name: 'Cloud Hosting', id: 'CloudHosting' },
+  ];
 
 const pointsDomain = [
   { name: 'Domain Detail', id: 'DomainDetail' },

@@ -22,9 +22,8 @@ const [isDropdownOpen, setDropdownOpen] = useState(false);
   };
 return(
 {/*home*/}
-         <div
-      style={{ position: 'relative', display: 'inline-block' }}
-      onClick={handleClickOutside} // click outside to reset
+         <div style={{ position: 'relative'; display: 'inline-block'}}
+      onClick={handleClickOutside}  // click outside to reset
     >
       {/* Home Button */}
       <div
@@ -43,17 +42,17 @@ return(
           handleHomeClick();
         }}
         style={{
-          fontSize:'21px',
-          padding: '10px 10px',
-          backgroundColor: (isHomeActive || isDropdownOpen) ? 'blue' : 'white', // blue if active or dropdown open
-          color: (isHomeActive || isDropdownOpen) ? 'white' : 'black',
-          borderRadius: '4px',
-          cursor: 'pointer',
-          transition: 'background-color 0.3s',
+          fontSize:'21px';
+          padding: '10px 10px';
+          backgroundColor: (isHomeActive || isDropdownOpen) ? 'blue' : 'white'; // blue if active or dropdown open
+          color: (isHomeActive || isDropdownOpen) ? 'white' : 'black';
+          borderRadius: '4px';
+          cursor: 'pointer';
+          transition: 'background-color 0.3s';
         }}
       >
         Home
-      </div>
+     </div>
       {/* Dropdown List */}
       {isDropdownOpen && (
         <div
@@ -96,10 +95,12 @@ return(
             >
               {point.name}
             </div>
+          
           ))}
         </div>
       )}
+      
     </div>
-  
-    )
+)
+
     export default home;
